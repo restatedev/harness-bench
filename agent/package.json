@@ -1,0 +1,25 @@
+{
+  "name": "harness-bench-agent",
+  "private": true,
+  "type": "module",
+  "description": "The Restate Harness Terminal-Bench agent (dist/, built from src/), its sandbox bridge and its Restate Cloud tunnel entry; uploaded into each Hugging Face sandbox.",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.9",
+    "@restatedev/agentlib": "0.3.1",
+    "@restatedev/restate-sdk": "1.18.4",
+    "@restatedev/restate-sdk-gen": "1.18.4",
+    "@restatedev/restate-sdk-tunnel": "1.18.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.5",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

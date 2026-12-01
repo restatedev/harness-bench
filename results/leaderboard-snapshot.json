@@ -1,0 +1,309 @@
+{
+ "source": "https://harness-hub-harness-leaderboard.hf.space/",
+ "generated_at": "2026-12-01T18:09:41Z",
+ "version": "0.1.12",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+ "effort": "high",
+ "benchmark": "terminal-bench-2.1",
+ "served": {
+  "deepinfra": 5262,
+  "novita": 3051,
+  "zach-h100": 3
+ },
+ "harnesses": {
+  "mini-swe-agent": {
+   "display": "mini-swe-agent",
+   "version": "2.4.6",
+   "n_trials": 262,
+   "n_scored": 261,
+   "n_pass": 189,
+   "n_infra": 1,
+   "n_tasks": 87,
+   "rate": 0.7241,
+   "ci": [
+    0.6223,
+    0.8071
+   ],
+   "pass_any3": 0.8506,
+   "cost_per_trial": 0.038,
+   "cost_per_pass": 0.05247,
+   "tokens_per_trial": 2124000.0,
+   "calls_per_trial": 38.18,
+   "model_s_per_trial": 556.3,
+   "agent_s_per_trial": 822.1
+  },
+  "pi": {
+   "display": "Pi",
+   "version": "1.2.0",
+   "n_trials": 309,
+   "n_scored": 261,
+   "n_pass": 191,
+   "n_infra": 48,
+   "n_tasks": 87,
+   "rate": 0.7318,
+   "ci": [
+    0.6304,
+    0.8136
+   ],
+   "pass_any3": 0.8506,
+   "cost_per_trial": 0.02084,
+   "cost_per_pass": 0.02847,
+   "tokens_per_trial": 831600.0,
+   "calls_per_trial": 23.22,
+   "model_s_per_trial": 300.2,
+   "agent_s_per_trial": 587.2
+  },
+  "claude-code": {
+   "display": "Claude Code",
+   "version": "2.1.300",
+   "n_trials": 330,
+   "n_scored": 261,
+   "n_pass": 199,
+   "n_infra": 69,
+   "n_tasks": 87,
+   "rate": 0.7625,
+   "ci": [
+    0.6631,
+    0.8396
+   ],
+   "pass_any3": 0.8736,
+   "cost_per_trial": 0.03068,
+   "cost_per_pass": 0.04023,
+   "tokens_per_trial": 1465000.0,
+   "calls_per_trial": 27.72,
+   "model_s_per_trial": 429.5,
+   "agent_s_per_trial": 747.1
+  },
+  "codex": {
+   "display": "Codex",
+   "version": "0.162.1",
+   "n_trials": 290,
+   "n_scored": 261,
+   "n_pass": 198,
+   "n_infra": 29,
+   "n_tasks": 87,
+   "rate": 0.7586,
+   "ci": [
+    0.659,
+    0.8364
+   ],
+   "pass_any3": 0.8506,
+   "cost_per_trial": 0.02494,
+   "cost_per_pass": 0.03287,
+   "tokens_per_trial": 1333000.0,
+   "calls_per_trial": 30.41,
+   "model_s_per_trial": 288.9,
+   "agent_s_per_trial": 533.4
+  },
+  "opencode": {
+   "display": "OpenCode",
+   "version": "2.2.6",
+   "n_trials": 270,
+   "n_scored": 261,
+   "n_pass": 195,
+   "n_infra": 9,
+   "n_tasks": 87,
+   "rate": 0.7471,
+   "ci": [
+    0.6467,
+    0.8267
+   ],
+   "pass_any3": 0.8621,
+   "cost_per_trial": 0.02529,
+   "cost_per_pass": 0.03385,
+   "tokens_per_trial": 1298000.0,
+   "calls_per_trial": 26.82,
+   "model_s_per_trial": 237.4,
+   "agent_s_per_trial": 491.8
+  },
+  "grok-build": {
+   "display": "Grok Build",
+   "version": "1.0.77",
+   "n_trials": 304,
+   "n_scored": 261,
+   "n_pass": 204,
+   "n_infra": 43,
+   "n_tasks": 87,
+   "rate": 0.7816,
+   "ci": [
+    0.6839,
+    0.8555
+   ],
+   "pass_any3": 0.8736,
+   "cost_per_trial": 0.03533,
+   "cost_per_pass": 0.04521,
+   "tokens_per_trial": 1799000.0,
+   "calls_per_trial": 33.56,
+   "model_s_per_trial": 371.3,
+   "agent_s_per_trial": 626.2
+  },
+  "fx": {
+   "display": "fx",
+   "version": "0.0.16",
+   "n_trials": 334,
+   "n_scored": 261,
+   "n_pass": 195,
+   "n_infra": 73,
+   "n_tasks": 87,
+   "rate": 0.7471,
+   "ci": [
+    0.6467,
+    0.8267
+   ],
+   "pass_any3": 0.8391,
+   "cost_per_trial": 0.04115,
+   "cost_per_pass": 0.05508,
+   "tokens_per_trial": 2123000.0,
+   "calls_per_trial": 31.64,
+   "model_s_per_trial": 394.1,
+   "agent_s_per_trial": 660.7
+  },
+  "deepseek-harness": {
+   "display": "DeepSeek Harness",
+   "version": "0.2.2-rc.1",
+   "n_trials": 285,
+   "n_scored": 261,
+   "n_pass": 193,
+   "n_infra": 24,
+   "n_tasks": 87,
+   "rate": 0.7395,
+   "ci": [
+    0.6385,
+    0.8202
+   ],
+   "pass_any3": 0.8391,
+   "cost_per_trial": 0.03081,
+   "cost_per_pass": 0.04167,
+   "tokens_per_trial": 1503000.0,
+   "calls_per_trial": 29.54,
+   "model_s_per_trial": 338.1,
+   "agent_s_per_trial": 546.5
+  },
+  "oh-my-pi": {
+   "display": "oh-my-pi",
+   "version": "18.18.3",
+   "n_trials": 288,
+   "n_scored": 261,
+   "n_pass": 178,
+   "n_infra": 27,
+   "n_tasks": 87,
+   "rate": 0.682,
+   "ci": [
+    0.5782,
+    0.7704
+   ],
+   "pass_any3": 0.8276,
+   "cost_per_trial": 0.04008,
+   "cost_per_pass": 0.05877,
+   "tokens_per_trial": 1962000.0,
+   "calls_per_trial": 31.13,
+   "model_s_per_trial": 386.2,
+   "agent_s_per_trial": 556.7
+  },
+  "kimi-code": {
+   "display": "Kimi Code",
+   "version": "2.2.0",
+   "n_trials": 277,
+   "n_scored": 261,
+   "n_pass": 204,
+   "n_infra": 16,
+   "n_tasks": 87,
+   "rate": 0.7816,
+   "ci": [
+    0.6839,
+    0.8555
+   ],
+   "pass_any3": 0.8736,
+   "cost_per_trial": 0.0356,
+   "cost_per_pass": 0.04554,
+   "tokens_per_trial": 1979000.0,
+   "calls_per_trial": 29.42,
+   "model_s_per_trial": 313.3,
+   "agent_s_per_trial": 549.9
+  },
+  "qwen-code": {
+   "display": "Qwen Code",
+   "version": "0.25.2",
+   "n_trials": 276,
+   "n_scored": 261,
+   "n_pass": 194,
+   "n_infra": 15,
+   "n_tasks": 87,
+   "rate": 0.7433,
+   "ci": [
+    0.6426,
+    0.8234
+   ],
+   "pass_any3": 0.8506,
+   "cost_per_trial": 0.03608,
+   "cost_per_pass": 0.04855,
+   "tokens_per_trial": 1576000.0,
+   "calls_per_trial": 27.37,
+   "model_s_per_trial": 315.9,
+   "agent_s_per_trial": 535.2
+  },
+  "hermes": {
+   "display": "Hermes Agent",
+   "version": "v0.22.1",
+   "n_trials": 275,
+   "n_scored": 261,
+   "n_pass": 173,
+   "n_infra": 14,
+   "n_tasks": 87,
+   "rate": 0.6628,
+   "ci": [
+    0.5585,
+    0.7534
+   ],
+   "pass_any3": 0.8046,
+   "cost_per_trial": 0.03247,
+   "cost_per_pass": 0.04898,
+   "tokens_per_trial": 1682000.0,
+   "calls_per_trial": 27.96,
+   "model_s_per_trial": 286.0,
+   "agent_s_per_trial": 590.8
+  },
+  "antigravity": {
+   "display": "Antigravity CLI",
+   "version": "1.5.6",
+   "n_trials": 278,
+   "n_scored": 261,
+   "n_pass": 196,
+   "n_infra": 17,
+   "n_tasks": 87,
+   "rate": 0.751,
+   "ci": [
+    0.6508,
+    0.8299
+   ],
+   "pass_any3": 0.8391,
+   "cost_per_trial": 0.03897,
+   "cost_per_pass": 0.05189,
+   "tokens_per_trial": 2239000.0,
+   "calls_per_trial": 35.47,
+   "model_s_per_trial": 316.3,
+   "agent_s_per_trial": 525.3
+  },
+  "openclaw": {
+   "display": "OpenClaw",
+   "version": "2026.11.1",
+   "n_trials": 263,
+   "n_scored": 261,
+   "n_pass": 171,
+   "n_infra": 2,
+   "n_tasks": 87,
+   "rate": 0.6552,
+   "ci": [
+    0.5506,
+    0.7466
+   ],
+   "pass_any3": 0.7356,
+   "cost_per_trial": 0.03539,
+   "cost_per_pass": 0.05401,
+   "tokens_per_trial": 2457000.0,
+   "calls_per_trial": 35.33,
+   "model_s_per_trial": 301.0,
+   "agent_s_per_trial": 638.3
+  }
+ }
+}

@@ -1,0 +1,3 @@
+# The Harness Leaderboard's code at the revision these results used (Harbor 0.24.0 comes with it).
+harness-leaderboard[worker] @ git+https://huggingface.co/spaces/joelniklaus/harness-leaderboard@3eca6ef10de622694fa62aa90f4eb2d2e3dfc41d
+httpx
