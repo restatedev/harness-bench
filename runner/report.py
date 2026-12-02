@@ -13,7 +13,6 @@ leaderboard's own costs are.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import math
 import statistics
@@ -174,22 +173,15 @@ def main() -> None:
     out.append("Our runs are in bold; the others are the leaderboard's published results.\n")
     out.append("| Harness | Pass rate | 95% interval | Cost per trial | Agent minutes per trial, median |")
     out.append("| --- | --- | --- | --- | --- |")
-    entries = [(v["rate"], v["display"], v["ci"], v["cost_per_trial"], v["agent_s_median"] / 60, False,
-                v["tokens_per_trial"] / 1e6) for v in board["harnesses"].values()]
+    entries = [(v["rate"], v["display"], v["ci"], v["cost_per_trial"], v["agent_s_median"] / 60, False)
+               for v in board["harnesses"].values()]
     for row, (_, run) in zip(rows, runs):
         n = len(run["by_task"])
         entries.append((row["rate_value"], row["name"], wilson(row["rate_value"] * n, n), row["cost_value"], row["min_value"],
-                        True, mean(t["input_tokens"] + t["output_tokens"] for t in run["scored"]) / 1e6))
+                        True))
     entries.sort(key=lambda e: (-e[0], e[1]))
-    for r, name, ci, c, m, ours, _ in entries:
+    for r, name, ci, c, m, ours in entries:
         out.append(f"| {f'**{name} (our run)**' if ours else name} | {pct(r)} | {span(ci)} | {money(c)} | {num(m)} |")
-    with open(RESULTS / "comparison.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["harness", "source", "pass_rate", "ci_low", "ci_high", "median_agent_minutes", "cost_per_trial_usd",
-                    "tokens_per_trial_millions"])
-        for r, name, ci, c, m, ours, tok in entries:
-            w.writerow([name, "our run" if ours else "leaderboard", f"{100 * r:.1f}", f"{100 * ci[0]:.1f}", f"{100 * ci[1]:.1f}",
-                        f"{m:.1f}", f"{c:.4f}", f"{tok:.2f}"])
     out.append(f"\nCompare our two runs with each other. Our setup reproduces the leaderboard's pass rate for Pi "
                f"({rows[1]['rate']} against {board_pi['rate']}) but not its costs and times, and nobody read our trials as the "
                "leaderboard reads its flagged passes; [README.md](README.md#how-to-read-the-comparison) explains both.\n")

@@ -34,7 +34,9 @@ Read the table as groups rather than as a ranking. With 87 tasks, each interval 
 - **Benchmark and model:** all 87 tasks of Terminal-Bench 2.1, three attempts each, with DeepSeek-V4.1-Flash at reasoning effort high, served by DeepInfra through Hugging Face's router.
 - **Infrastructure:** the leaderboard's code at Space revision `3eca6ef` (Harbor 0.24.0), its Hugging Face sandboxes, and its in-sandbox model meter, on December 1, 2026.
 - **Restate Harness 0.4.0:** runs inside each task's sandbox, as the leaderboard runs the other harnesses, and journals every model call, tool call, and step to Restate Cloud. It uses its defaults for code mode, tool search, tool-result previews, and compaction, no sub-agents, and the model's 1,048,576-token context window.
-- **Pi 1.2.0 as the leaderboard runs it:** to check that our setup reproduces the leaderboard's.
+- **The agent's prompt:** Restate Harness is a library, so we wrote the agent ourselves. We kept its prompt short and generic on purpose ([`agent/src/agent.ts`](agent/src/agent.ts)): it says nothing specific to Terminal-Bench. We did not tune Restate Harness itself: it runs with its defaults, except for higher caps on steps and tool calls, which its defaults size for chat turns.
+- **Pi 1.2.0 as the leaderboard runs it:** with its own prompt, to check that our setup reproduces the leaderboard's.
+- **Who ran it:** Claude, in Claude Code, set up and ran the benchmark and did the analysis in this repository; we reviewed the results.
 
 ## How we computed the numbers
 
@@ -124,8 +126,8 @@ Export `jobs/pi-full-*` to `results/pi.jsonl` the same way, with `--harness pi`.
 | `runner/harness_agent.py` | The Harbor agent that runs Restate Harness in the sandbox with Restate Cloud. |
 | `runner/run_harness.py`, `run_pi.py`, `common.py` | The runs, built with the leaderboard's own job configuration. |
 | `runner/export_results.py` | Exports a run's trials, with each trial's outcome by the leaderboard's own rules and answer-key detector. |
-| `runner/fetch_leaderboard.py`, `report.py` | Saves the leaderboard's results with facts from its per-trial results, and writes `RESULTS.md` and `results/comparison.csv`. |
-| `results/` | One line per trial for each run (no task content or trajectories), the leaderboard snapshot, and the comparison as CSV. |
+| `runner/fetch_leaderboard.py`, `report.py` | Saves the leaderboard's results with facts from its per-trial results, and writes `RESULTS.md`. |
+| `results/` | One line per trial for each run (no task content or trajectories), and the leaderboard snapshot. |
 
 ## License
 
