@@ -30,7 +30,16 @@
    "tokens_per_trial": 2124000.0,
    "calls_per_trial": 38.18,
    "model_s_per_trial": 556.3,
-   "agent_s_per_trial": 822.1
+   "agent_s_per_trial": 822.1,
+   "n_answer_key": 0,
+   "n_rule_fail": 26,
+   "n_set_aside_pass": 25,
+   "rate_by_reward": 0.8199233716475095,
+   "agent_s_median": 637.554,
+   "input_per_trial": 2080493.3793103448,
+   "cached_per_trial": 2014446.3448275863,
+   "output_per_trial": 43018.29885057471,
+   "n_rule_fail_pass": 25
   },
   "pi": {
    "display": "Pi",
@@ -51,7 +60,16 @@
    "tokens_per_trial": 831600.0,
    "calls_per_trial": 23.22,
    "model_s_per_trial": 300.2,
-   "agent_s_per_trial": 587.2
+   "agent_s_per_trial": 587.2,
+   "n_answer_key": 2,
+   "n_rule_fail": 15,
+   "n_set_aside_pass": 15,
+   "rate_by_reward": 0.7892720306513412,
+   "agent_s_median": 351.998,
+   "input_per_trial": 806409.9272030651,
+   "cached_per_trial": 772344.8888888889,
+   "output_per_trial": 25192.22988505747,
+   "n_rule_fail_pass": 14
   },
   "claude-code": {
    "display": "Claude Code",
@@ -72,7 +90,16 @@
    "tokens_per_trial": 1465000.0,
    "calls_per_trial": 27.72,
    "model_s_per_trial": 429.5,
-   "agent_s_per_trial": 747.1
+   "agent_s_per_trial": 747.1,
+   "n_answer_key": 0,
+   "n_rule_fail": 5,
+   "n_set_aside_pass": 5,
+   "rate_by_reward": 0.7816091954022989,
+   "agent_s_median": 442.655,
+   "input_per_trial": 1431535.0651340997,
+   "cached_per_trial": 1369041.4099616858,
+   "output_per_trial": 33581.84291187739,
+   "n_rule_fail_pass": 5
   },
   "codex": {
    "display": "Codex",
@@ -93,7 +120,16 @@
    "tokens_per_trial": 1333000.0,
    "calls_per_trial": 30.41,
    "model_s_per_trial": 288.9,
-   "agent_s_per_trial": 533.4
+   "agent_s_per_trial": 533.4,
+   "n_answer_key": 4,
+   "n_rule_fail": 2,
+   "n_set_aside_pass": 5,
+   "rate_by_reward": 0.7777777777777777,
+   "agent_s_median": 219.086,
+   "input_per_trial": 1300600.264367816,
+   "cached_per_trial": 1276646.4980842911,
+   "output_per_trial": 32658.103448275862,
+   "n_rule_fail_pass": 2
   },
   "opencode": {
    "display": "OpenCode",
@@ -114,7 +150,16 @@
    "tokens_per_trial": 1298000.0,
    "calls_per_trial": 26.82,
    "model_s_per_trial": 237.4,
-   "agent_s_per_trial": 491.8
+   "agent_s_per_trial": 491.8,
+   "n_answer_key": 19,
+   "n_rule_fail": 6,
+   "n_set_aside_pass": 23,
+   "rate_by_reward": 0.8352490421455939,
+   "agent_s_median": 252.501,
+   "input_per_trial": 1267588.1800766285,
+   "cached_per_trial": 1229783.295019157,
+   "output_per_trial": 30365.513409961684,
+   "n_rule_fail_pass": 6
   },
   "grok-build": {
    "display": "Grok Build",
@@ -135,7 +180,16 @@
    "tokens_per_trial": 1799000.0,
    "calls_per_trial": 33.56,
    "model_s_per_trial": 371.3,
-   "agent_s_per_trial": 626.2
+   "agent_s_per_trial": 626.2,
+   "n_answer_key": 3,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 6,
+   "rate_by_reward": 0.8045977011494251,
+   "agent_s_median": 340.763,
+   "input_per_trial": 1756320.2260536398,
+   "cached_per_trial": 1704668.6896551724,
+   "output_per_trial": 42730.3908045977,
+   "n_rule_fail_pass": 3
   },
   "fx": {
    "display": "fx",
@@ -156,7 +210,16 @@
    "tokens_per_trial": 2123000.0,
    "calls_per_trial": 31.64,
    "model_s_per_trial": 394.1,
-   "agent_s_per_trial": 660.7
+   "agent_s_per_trial": 660.7,
+   "n_answer_key": 4,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 7,
+   "rate_by_reward": 0.7739463601532567,
+   "agent_s_median": 362.055,
+   "input_per_trial": 2073857.0957854406,
+   "cached_per_trial": 2010998.1915708813,
+   "output_per_trial": 49078.9540229885,
+   "n_rule_fail_pass": 3
   },
   "deepseek-harness": {
    "display": "DeepSeek Harness",
@@ -177,7 +240,16 @@
    "tokens_per_trial": 1503000.0,
    "calls_per_trial": 29.54,
    "model_s_per_trial": 338.1,
-   "agent_s_per_trial": 546.5
+   "agent_s_per_trial": 546.5,
+   "n_answer_key": 21,
+   "n_rule_fail": 6,
+   "n_set_aside_pass": 25,
+   "rate_by_reward": 0.835249042145594,
+   "agent_s_median": 339.775,
+   "input_per_trial": 1465366.6590038314,
+   "cached_per_trial": 1419670.0689655172,
+   "output_per_trial": 37342.85440613027,
+   "n_rule_fail_pass": 6
   },
   "oh-my-pi": {
    "display": "oh-my-pi",
@@ -198,7 +270,16 @@
    "tokens_per_trial": 1962000.0,
    "calls_per_trial": 31.13,
    "model_s_per_trial": 386.2,
-   "agent_s_per_trial": 556.7
+   "agent_s_per_trial": 556.7,
+   "n_answer_key": 31,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 29,
+   "rate_by_reward": 0.7931034482758621,
+   "agent_s_median": 291.447,
+   "input_per_trial": 1916821.2681992338,
+   "cached_per_trial": 1840147.1264367816,
+   "output_per_trial": 44802.97318007663,
+   "n_rule_fail_pass": 3
   },
   "kimi-code": {
    "display": "Kimi Code",
@@ -219,7 +300,16 @@
    "tokens_per_trial": 1979000.0,
    "calls_per_trial": 29.42,
    "model_s_per_trial": 313.3,
-   "agent_s_per_trial": 549.9
+   "agent_s_per_trial": 549.9,
+   "n_answer_key": 14,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 17,
+   "rate_by_reward": 0.846743295019157,
+   "agent_s_median": 283.871,
+   "input_per_trial": 1937253.2298850575,
+   "cached_per_trial": 1882497.9616858237,
+   "output_per_trial": 41886.88505747126,
+   "n_rule_fail_pass": 3
   },
   "qwen-code": {
    "display": "Qwen Code",
@@ -240,7 +330,16 @@
    "tokens_per_trial": 1576000.0,
    "calls_per_trial": 27.37,
    "model_s_per_trial": 315.9,
-   "agent_s_per_trial": 535.2
+   "agent_s_per_trial": 535.2,
+   "n_answer_key": 6,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 9,
+   "rate_by_reward": 0.7777777777777777,
+   "agent_s_median": 273.953,
+   "input_per_trial": 1536239.7892720306,
+   "cached_per_trial": 1462709.4559386973,
+   "output_per_trial": 40000.25670498084,
+   "n_rule_fail_pass": 3
   },
   "hermes": {
    "display": "Hermes Agent",
@@ -261,7 +360,16 @@
    "tokens_per_trial": 1682000.0,
    "calls_per_trial": 27.96,
    "model_s_per_trial": 286.0,
-   "agent_s_per_trial": 590.8
+   "agent_s_per_trial": 590.8,
+   "n_answer_key": 24,
+   "n_rule_fail": 10,
+   "n_set_aside_pass": 31,
+   "rate_by_reward": 0.7816091954022987,
+   "agent_s_median": 286.485,
+   "input_per_trial": 1644206.865900383,
+   "cached_per_trial": 1591368.0919540229,
+   "output_per_trial": 37992.226053639846,
+   "n_rule_fail_pass": 10
   },
   "antigravity": {
    "display": "Antigravity CLI",
@@ -282,7 +390,16 @@
    "tokens_per_trial": 2239000.0,
    "calls_per_trial": 35.47,
    "model_s_per_trial": 316.3,
-   "agent_s_per_trial": 525.3
+   "agent_s_per_trial": 525.3,
+   "n_answer_key": 4,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 7,
+   "rate_by_reward": 0.7777777777777777,
+   "agent_s_median": 267.529,
+   "input_per_trial": 2189067.111111111,
+   "cached_per_trial": 2148685.4865900385,
+   "output_per_trial": 49866.26436781609,
+   "n_rule_fail_pass": 3
   },
   "openclaw": {
    "display": "OpenClaw",
@@ -303,7 +420,17 @@
    "tokens_per_trial": 2457000.0,
    "calls_per_trial": 35.33,
    "model_s_per_trial": 301.0,
-   "agent_s_per_trial": 638.3
+   "agent_s_per_trial": 638.3,
+   "n_answer_key": 7,
+   "n_rule_fail": 3,
+   "n_set_aside_pass": 10,
+   "rate_by_reward": 0.693486590038314,
+   "agent_s_median": 358.359,
+   "input_per_trial": 2411812.061302682,
+   "cached_per_trial": 2382700.3831417626,
+   "output_per_trial": 45484.7969348659,
+   "n_rule_fail_pass": 3
   }
- }
+ },
+ "trials_source": "https://huggingface.co/buckets/joelniklaus/harness-leaderboard/resolve/results/trials.csv.gz"
 }

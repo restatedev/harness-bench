@@ -32,14 +32,17 @@ import httpx
 from harbor.agents.base import BaseAgent
 from harbor.environments.base import BaseEnvironment
 from harbor.models.agent.context import AgentContext, ModelUsage
+from hlb import config
 
 AGENT_DIR = Path(__file__).resolve().parent.parent / "agent"
 REMOTE = "/opt/restate-harness-bench"
 UPLOADS = ("package.json", "package-lock.json", "bridge.mjs", "tunnel.mjs", "install.sh", "start-cloud.sh")
 MODEL_ID = "deepseek-ai/DeepSeek-V4.1-Flash:deepinfra"
 REGION = "us"
-# DeepInfra's list price per million tokens, the leaderboard's pricing basis: input, cached input, output.
-LIST_PRICE = (0.20, 0.006, 0.60)
+# What Hugging Face's Sandbox API answers once a sandbox has died; the run is then over.
+SANDBOX_DIED = ("The endpoint is paused", "Your endpoint is in error")
+# The leaderboard's price for the model, in USD per million input, cached input and output tokens.
+PRICE = config.board_price(MODEL_ID.split(":")[0])
 # Deployments this process registered and has not removed yet: the runner's final clean-up removes
 # only these, so concurrent runs on the same environment never touch each other's deployments.
 REGISTERED: set[str] = set()
@@ -61,7 +64,9 @@ class RestateHarnessCloud(BaseAgent):
         return "restate-harness"
 
     def version(self) -> str | None:
-        return "0.3.1"
+        """The Restate Harness version the agent's lockfile pins."""
+        lock = json.loads((AGENT_DIR / "package-lock.json").read_text())
+        return lock["packages"]["node_modules/@restatedev/harness"]["version"]
 
     async def setup(self, environment: BaseEnvironment) -> None:
         if not (AGENT_DIR / "dist" / "service.js").exists():
@@ -133,20 +138,34 @@ class RestateHarnessCloud(BaseAgent):
                 r.raise_for_status()
                 invocation_id = r.json()["invocationId"]
                 (self.logs_dir / "invocation.txt").write_text(invocation_id + "\n")
-                summary = await self._wait(http, ingress, invocation_id)
+                summary = await self._wait(http, ingress, invocation_id, environment)
                 (self.logs_dir / "summary.json").write_text(json.dumps(summary))
             finally:
                 await self._clean_up(http, admin, invocation_id if summary is None else None, deployment_id)
         self._fill(context, summary)
 
-    async def _wait(self, http: httpx.AsyncClient, ingress: str, invocation_id: str) -> dict[str, Any]:
-        """The run's output, polled every 5 s; Restate answers 470 while the run is not done."""
+    async def _wait(self, http: httpx.AsyncClient, ingress: str, invocation_id: str, environment: BaseEnvironment) -> dict[str, Any]:
+        """The run's output, polled every 5 s; Restate answers 470 while the run is not done.
+
+        Every minute, a no-op command checks that the sandbox is still alive. Harbor streams other
+        harnesses' commands from the sandbox, so a sandbox that dies ends their trial on the Sandbox
+        API's error, which the leaderboard counts as an infrastructure failure. This makes a dead
+        sandbox end this trial on the same error, instead of on the agent timeout that follows."""
+        polls = 0
         while True:
             r = await http.get(f"{ingress}/restate/invocation/{invocation_id}/output", headers=auth())
             if r.status_code == 200:
                 return r.json()
             if r.status_code != 470:
                 raise RuntimeError(f"BenchAgent run {invocation_id} failed ({r.status_code}): {r.text[:2000]}")
+            polls += 1
+            if polls % 12 == 0:
+                try:
+                    await environment.exec("true", timeout_sec=60)
+                except Exception as e:
+                    if any(s in str(e) for s in SANDBOX_DIED):
+                        raise
+                    self.logger.warning("sandbox liveness check failed: %s", e)
             await asyncio.sleep(5)
 
     async def _clean_up(self, http: httpx.AsyncClient, admin: str, unfinished: str | None, deployment_id: str | None) -> None:
@@ -172,7 +191,8 @@ class RestateHarnessCloud(BaseAgent):
         context.n_output_tokens = sum(c[1] for c in calls)
         context.n_cache_tokens = sum(c[2] for c in calls)
         uncached = context.n_input_tokens - context.n_cache_tokens
-        context.cost_usd = (uncached * LIST_PRICE[0] + context.n_cache_tokens * LIST_PRICE[1] + context.n_output_tokens * LIST_PRICE[2]) / 1e6
+        context.cost_usd = (uncached * PRICE["input"] + context.n_cache_tokens * PRICE["cached_input"]
+                            + context.n_output_tokens * PRICE["output"]) / 1e6
         context.model_usage = {
             MODEL_ID: ModelUsage(n_input_tokens=context.n_input_tokens, n_cache_tokens=context.n_cache_tokens,
                                  n_output_tokens=context.n_output_tokens, cost_usd=context.cost_usd)

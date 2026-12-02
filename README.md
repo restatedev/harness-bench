@@ -1,17 +1,20 @@
 # Restate Harness on Terminal-Bench 2.1
 
-This repository runs [Restate Harness](https://github.com/restatedev/agentlib), Restate's durable agent harness, on [Terminal-Bench 2.1](https://github.com/harbor-framework/terminal-bench-2-1) with the [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard)'s own code and infrastructure. It compares Restate Harness with the leaderboard's published results for DeepSeek-V4.1-Flash at reasoning effort high. These runs used its version 0.3.1, published on npm as `@restatedev/agentlib`.
+This repository runs [Restate Harness](https://github.com/restatedev/harness), Restate's durable agent harness, on [Terminal-Bench 2.1](https://github.com/harbor-framework/terminal-bench-2-1) with the [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard)'s own code and infrastructure, and compares it with the harnesses on the leaderboard. Restate Harness isn't an official leaderboard entry: we ran it ourselves.
 
 ## Results
 
+Restate Harness 0.4.0 passes 75.5% of the tasks with DeepSeek-V4.1-Flash at reasoning effort high, level with Pi run with the same setup on the same day (75.1%), and within the leaderboard's range of 65.5% to 78.2%. It costs \$0.030 per trial against \$0.026 for Pi, and its median trial takes 4.3 minutes against 4.4.
+
 | Harness | Pass rate | 95% interval |
 | --- | --- | --- |
-| **Restate Harness 0.3.1 (our run)** | **78.2%** | **68–86%** |
 | Grok Build | 78.2% | 68–86% |
 | Kimi Code | 78.2% | 68–86% |
 | Claude Code | 76.2% | 66–84% |
 | Codex | 75.9% | 66–84% |
+| **Restate Harness 0.4.0 (our run)** | **75.5%** | **65–83%** |
 | Antigravity CLI | 75.1% | 65–83% |
+| **Pi (our run)** | **75.1%** | **65–83%** |
 | OpenCode | 74.7% | 65–83% |
 | fx | 74.7% | 65–83% |
 | Qwen Code | 74.3% | 64–82% |
@@ -22,17 +25,33 @@ This repository runs [Restate Harness](https://github.com/restatedev/agentlib), 
 | Hermes Agent | 66.3% | 56–75% |
 | OpenClaw | 65.5% | 55–75% |
 
-Terminal-Bench 2.1, 87 tasks with three attempts each, DeepSeek-V4.1-Flash at reasoning effort high. The Restate Harness result comes from our run on December 1, 2026. The other results are the leaderboard's published results of the same day. [RESULTS.md](RESULTS.md) has the costs, times, and per-task results of our runs.
+*Terminal-Bench 2.1, 87 tasks with three attempts each, DeepSeek-V4.1-Flash at reasoning effort high. The results in bold come from our runs on December 1, 2026. The others are the leaderboard's published results of the same day (release 0.1.12).*
 
-Keep the following in mind when you read these numbers:
+Read the table as groups rather than as a ranking. With 87 tasks, each interval spans about 18 points, and the Restate Harness interval contains the pass rate of every harness on the leaderboard. Against our run of Pi, Restate Harness did better on 17 tasks, worse on 15, and the same on 55. [RESULTS.md](RESULTS.md) has the costs, times, tokens, and results per task.
 
-- **Restate Harness is not an official leaderboard entry.** We ran the leaderboard's code (Space revision `3eca6ef`, Harbor 0.24.0), sandboxes, model route, and scoring ourselves. To check that our setup matches the leaderboard's, we also ran Pi as the leaderboard runs it, on the same day. It scored 74.7%, against 73.2% on the leaderboard.
-- **The intervals overlap.** The Restate Harness interval contains the pass rates of the top eleven harnesses, so read the table as groups rather than as a strict ranking.
-- **The Restate Harness prompt tells the model not to look up solutions online.** The leaderboard counts a trial as a fail if its model received the task's reference solution or hidden tests. The other harnesses run with their own prompts, which have no such sentence. In our run of Pi, the model received the answer in 14 of 261 trials, which cost Pi 5.4 points (80.1% without the rule). Part of the Restate Harness lead can come from that sentence; we don't know how often the other harnesses' models looked up answers.
-- **Compare costs within our runs, not with the leaderboard.** Our Pi run used 1.25 million tokens per trial, against 0.83 million on the leaderboard, so it cost $0.033 per trial instead of $0.021. Our Pi runs installed Pi's libraries at 1.5.0, from the lockfile in the leaderboard's code at this revision, while the leaderboard's DeepSeek trials ran them at 1.3.0 or 1.4.0. The leaderboard also ran its trials at other times, and another provider served some of them. Within our runs, Restate Harness cost $0.036 per trial, and Pi $0.033.
-- **Some trials ran again.** As on the leaderboard, trials whose agent never started because the sandbox failed were left out and run again. We also reran 54 Restate Harness trials after fixing a bug in the sandbox bridge: when a command started a background process, the bridge waited for that process instead of returning.
+## What we ran
 
-The [results](results/) hold one line per trial: reward, exception, agent time, model calls, tokens, cost, and the leaderboard's answer-key verdict. They contain no task content or trajectories.
+- **Benchmark and model:** all 87 tasks of Terminal-Bench 2.1, three attempts each, with DeepSeek-V4.1-Flash at reasoning effort high, served by DeepInfra through Hugging Face's router.
+- **Infrastructure:** the leaderboard's code at Space revision `3eca6ef` (Harbor 0.24.0), its Hugging Face sandboxes, and its in-sandbox model meter, on December 1, 2026.
+- **Restate Harness 0.4.0:** runs inside each task's sandbox, as the leaderboard runs the other harnesses, and journals every model call, tool call, and step to Restate Cloud. It uses its defaults for code mode, tool search, tool-result previews, and compaction, no sub-agents, and the model's 1,048,576-token context window.
+- **Pi 1.2.0 as the leaderboard runs it:** to check that our setup reproduces the leaderboard's.
+
+## How we computed the numbers
+
+- **Outcome of a trial:** from the leaderboard's code (`hlb.scoring.outcome`). A trial whose model received the task's reference solution or hidden tests is a fail, even if the verifier passed it (`hlb.answer_keys`). Infrastructure failures, such as a sandbox that failed or a model call the provider didn't answer, are left out and run again: 5 Restate Harness trials and 4 Pi trials.
+- **Pass rate and interval:** the mean over tasks of each task's share of passed attempts, and the Wilson 95% interval over the 87 tasks (`hlb.scoring.cell`).
+- **Cost per trial:** the meter's input, cached input, and output tokens at the leaderboard's price for the model, \$0.13, \$0.002, and \$0.59 per million tokens (`hlb.config.board_price`), averaged over the scored trials.
+- **Time:** the median of the agent's execution time over the scored trials.
+
+Rebuilding each trial's facts as the leaderboard's worker does and scoring them with its outcome rule and cell function gives the same numbers. One adjustment applies to both harnesses: when Hugging Face's Sandbox API reported a sandbox as paused or in error, the trial counts as an infrastructure failure (`runner/export_results.py`). It doesn't change Restate Harness's pass rate.
+
+## How to read the comparison
+
+Compare our two runs most closely with each other. Our setup differs from the leaderboard's in three ways:
+
+- **Costs and times.** Our Pi run reproduced the leaderboard's pass rate (75.1% against 73.2%), but not its costs and times: it used 1.25 million tokens per trial against 0.83 million, cost \$0.026 per trial against \$0.021, and its median trial took 4.4 minutes against 5.9. The extra cost comes from long trials. In 30 of our Pi trials, a model call exceeded 111,000 input tokens, against 7 on the leaderboard; a long trial costs \$0.09 to \$0.10 in both, and the other trials \$0.018 to \$0.019. 216 of the leaderboard's 261 Pi trials come from its run of October 20, 2026, which gave Pi a fallback context window instead of the model's, and in which no call exceeded 111,000 tokens. We measured this from the meter logs the leaderboard publishes for each trial.
+- **Readings.** The leaderboard's cheating scan reads each trial's ATIF trajectory, and a person reads the passes it flags. On this model, those readings turned 2 to 25 passes per harness into fails, 14 for Pi. Nobody read our trials, and Restate Harness writes no ATIF trajectory, so our runs carry only the answer-key detector's fails.
+- **Answer lookups.** Terminal-Bench's tasks and reference solutions are public, and like Pi's prompt, the Restate Harness prompt doesn't tell the model not to look up solutions. The model received the answer in 9 of 261 Restate Harness trials and in 14 of 261 Pi trials. Without that rule, Restate Harness would score 78.2% and Pi 80.5%.
 
 ## How Restate Harness runs in the benchmark
 
@@ -41,10 +60,10 @@ The leaderboard runs each harness inside the task's Hugging Face sandbox, and Re
 1. Harbor, on your machine, creates the sandbox with the leaderboard's sandbox environment. The leaderboard's meter starts inside it on port 8787. The meter holds the inference token, forwards the agent's model calls to DeepSeek-V4.1-Flash on DeepInfra through Hugging Face's router, enforces the reasoning effort and the model's limits, and records each call.
 2. `runner/harness_agent.py` uploads [`agent/`](agent/) into the sandbox, where `install.sh` installs Node.js 24 and the pinned dependencies.
 3. `start-cloud.sh` starts two processes in the sandbox: the bridge (`bridge.mjs`), which runs the agent's shell commands and file reads and writes in the task's working directory, and the agent service (`dist/service.js`), which connects to a Restate Cloud environment through an outbound tunnel (`tunnel.mjs`).
-4. The runner registers the tunnel's deployment in Restate Cloud and starts the run through the environment's ingress. Restate journals every model call, tool call, and step of the run.
+4. The runner registers the tunnel's deployment in Restate Cloud and starts the run through the environment's ingress. Restate journals every model call, tool call, and step of the run. Every minute, the runner also checks that the sandbox is still alive; the reruns had this check, the first run didn't.
 5. When the run finishes, or the task's time limit ends it, the runner removes the deployment, and the leaderboard's verifier grades the container.
 
-The agent ([`agent/src/agent.ts`](agent/src/agent.ts)) is a general coding agent with bash, read_file, write_file, and edit_file tools, and the Restate Harness defaults for code mode, tool search, tool-result previews, and compaction. It runs without sub-agents, with the model's 1,048,576-token context window. The service in this repository is the code that produced the results, without the fault-injection hooks, model providers, and agent variants that these runs didn't use.
+The agent ([`agent/src/agent.ts`](agent/src/agent.ts)) is a general coding agent with bash, read_file, write_file, and edit_file tools.
 
 ## Run the benchmark
 
@@ -54,7 +73,7 @@ You need:
 - For Restate Harness, a [Restate Cloud](https://restate.dev/cloud) environment: its ID, an API key with the Full role, and its request signing public key.
 - Node.js 24 and Python 3.12.
 
-A full run of 87 tasks with three attempts costs about $9 in model calls at DeepInfra's list price, plus the sandboxes' time.
+At the leaderboard's price, the model calls of a full run cost about \$8 for Restate Harness and \$7 for Pi, plus the sandboxes' time. DeepInfra bills at its own list price (\$0.20, \$0.006, and \$0.60 per million tokens), which comes to about \$10 and \$9.
 
 1. Configure your tokens:
 
@@ -87,14 +106,14 @@ A full run of 87 tasks with three attempts costs about $9 in model calls at Deep
 5. Export each run's trials, fetch the leaderboard's current results, and write `RESULTS.md`:
 
    ```bash
-   .venv/bin/python runner/export_results.py --out results/restate-harness.jsonl jobs/restate-harness-full-*
+   .venv/bin/python runner/export_results.py --harness restate-harness --out results/restate-harness.jsonl jobs/restate-harness-full-*
    ```
 
    ```bash
    .venv/bin/python runner/fetch_leaderboard.py && .venv/bin/python runner/report.py
    ```
 
-Export `jobs/pi-full-*` to `results/pi.jsonl` the same way. To rerun trials that ended on an infrastructure failure, run their tasks again with `--tasks`, and export the new job together with the first one.
+Export `jobs/pi-full-*` to `results/pi.jsonl` the same way, with `--harness pi`. To rerun the trials that the leaderboard's rules call infrastructure failures (`"outcome": "infra"` in the export), run their tasks again with `--tasks`, and export the new job together with the first one. The report leaves the infrastructure failures out.
 
 ## Repository layout
 
@@ -104,9 +123,9 @@ Export `jobs/pi-full-*` to `results/pi.jsonl` the same way. To rerun trials that
 | `agent/bridge.mjs`, `tunnel.mjs`, `install.sh`, `start-cloud.sh` | The files that run inside the sandbox. |
 | `runner/harness_agent.py` | The Harbor agent that runs Restate Harness in the sandbox with Restate Cloud. |
 | `runner/run_harness.py`, `run_pi.py`, `common.py` | The runs, built with the leaderboard's own job configuration. |
-| `runner/export_results.py` | Exports a run's trials, with the leaderboard's answer-key detector. |
-| `runner/fetch_leaderboard.py`, `report.py` | Saves the leaderboard's results and writes `RESULTS.md`. |
-| `results/` | One line per trial for each run, and the leaderboard snapshot. |
+| `runner/export_results.py` | Exports a run's trials, with each trial's outcome by the leaderboard's own rules and answer-key detector. |
+| `runner/fetch_leaderboard.py`, `report.py` | Saves the leaderboard's results with facts from its per-trial results, and writes `RESULTS.md` and `results/comparison.csv`. |
+| `results/` | One line per trial for each run (no task content or trajectories), the leaderboard snapshot, and the comparison as CSV. |
 
 ## License
 

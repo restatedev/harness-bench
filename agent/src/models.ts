@@ -1,8 +1,8 @@
 // The model: an OpenAI-compatible Chat Completions endpoint (the leaderboard's in-sandbox meter),
 // plus usage accounting.
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import type { Model, ModelUsage } from "@restatedev/agentlib";
-import { aiModel } from "@restatedev/agentlib/provider";
+import type { Model, ModelUsage } from "@restatedev/harness";
+import { aiModel } from "@restatedev/harness/provider";
 
 export type Effort = "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
 

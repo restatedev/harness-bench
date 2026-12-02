@@ -1,6 +1,6 @@
 // Bash and file tools that reach the task container through the sandbox bridge (bridge.mjs).
 import {request} from "node:http";
-import {asyncTool, ToolError, type JsonValue, type Tool} from "@restatedev/agentlib";
+import {asyncTool, ToolError, type JsonValue, type Tool} from "@restatedev/harness";
 import {z} from "zod";
 
 export type Bridge = {url: string; token: string};

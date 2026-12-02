@@ -2,7 +2,7 @@
 import { pathToFileURL } from "node:url";
 import { serve, TerminalError } from "@restatedev/restate-sdk";
 import * as restate from "@restatedev/restate-sdk-gen";
-import { messagesOf, type Message } from "@restatedev/agentlib";
+import { messagesOf, type Message } from "@restatedev/harness";
 import { z } from "zod";
 import { benchAgent } from "./agent.js";
 import { counted, modelFor, type CallUsage } from "./models.js";

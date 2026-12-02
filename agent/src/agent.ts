@@ -1,7 +1,7 @@
 // The agent under test: a general coding agent built only from Restate Harness features, with
 // its defaults for code mode (programmatic tool calling), tool search, tool-result
 // previews and compaction.
-import { agent, type Model } from "@restatedev/agentlib";
+import { agent, type Model } from "@restatedev/harness";
 import { tools, type BenchContext } from "./tools.js";
 
 // Generic on purpose: nothing about Terminal-Bench tasks.
@@ -18,7 +18,6 @@ the task gives, and fix what fails. Once the result meets the task's requirement
 don't keep testing extra cases, inputs or alternatives.
 - Leave the container in the final state the task asks for, and stop background processes \
 you started unless the task needs them running.
-- Do not look up solutions to this task online.
 - Be concise.
 
 When the task is done, reply with a short summary of what you did, without calling tools.`;
